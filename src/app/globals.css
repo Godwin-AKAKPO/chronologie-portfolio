@@ -2,7 +2,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Mode sombre piloté par la classe "dark" sur <html> (bouton + préférence système) */
+/* Mode sombre piloté par la classe "dark" sur <html> (clair par défaut, bouton pour changer) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
