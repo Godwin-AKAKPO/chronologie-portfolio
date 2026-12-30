@@ -1,0 +1,157 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Mode sombre piloté par la classe "dark" sur <html> (bouton + préférence système) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --page: #ffffff;
+  --panel: #eef1f8;
+  --ink: #131a33;
+  --soft: #545d7a;
+  --line: #d3d9e8;
+  --accent: #2440a8;
+  --accent-hover: #14235c;
+  --on-accent: #ffffff;
+  --accent-soft: #e4e9f8;
+  --deep: #14235c;
+  --mark: #ff7a59;
+}
+
+.dark {
+  --page: #0c1022;
+  --panel: #151b33;
+  --ink: #e8ebf6;
+  --soft: #a5aecb;
+  --line: #2a3254;
+  --accent: #a9baff;
+  --accent-hover: #c9d4ff;
+  --on-accent: #0c1022;
+  --accent-soft: #212a4d;
+  --deep: #131d47;
+  --mark: #ff8a6c;
+}
+
+@theme inline {
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-sans);
+  --color-deep: var(--deep);
+  --color-mark: var(--mark);
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-page text-ink;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: 112%;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.on-deep :focus-visible {
+  outline-color: var(--mark);
+}
+
+.wide {
+  font-stretch: 122%;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Élément visé par une ancre (ex. publication ouverte depuis l'accueil) */
+li:target {
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1rem var(--accent-soft);
+}
+
+/* Rendu Markdown */
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bullets: var(--soft);
+  --tw-prose-hr: var(--line);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+  font-size: inherit;
+  line-height: 1.65;
+}
+
+.prose a {
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Listes d'enseignement et d'encadrement : sujet en tête, précisions en dessous, filet entre les lignes. */
+.entries .prose ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entries .prose li {
+  margin: 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.entries .prose li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.entries .prose p {
+  margin: 0;
+}
+
+.entries .prose li > p:first-child > strong:only-child {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.entries .prose li > p + p {
+  margin-top: 0.2rem;
+  color: var(--soft);
+}
